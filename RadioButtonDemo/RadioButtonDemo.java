@@ -2,14 +2,8 @@ import java.awt.*;
 import java.io.File;
 import javax.swing.*;
 
-/**
- * RadioButtonDemo Assignment
- * Displays a pet image based on the selected radio button
- * and shows a message box with the selection.
- */
 public class RadioButtonDemo extends JFrame {
 
-    // Base directory for pet images
     private static final String IMAGE_DIR = "C:\\Users\\ERIC\\Desktop\\RadioButtonDemo\\images";
     private static final String[] PETS = {"Bird", "Cat", "Dog", "Rabbit", "Pig"};
 
@@ -20,10 +14,9 @@ public class RadioButtonDemo extends JFrame {
         super("RadioButtonDemo");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(520, 360);
-        setLocationRelativeTo(null); // Center on screen
+        setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
 
-        // --- Left Panel: Radio Buttons ---
         JPanel radioPanel = new JPanel();
         radioPanel.setLayout(new BoxLayout(radioPanel, BoxLayout.Y_AXIS));
         radioPanel.setBorder(BorderFactory.createEmptyBorder(25, 25, 25, 10));
@@ -52,7 +45,7 @@ public class RadioButtonDemo extends JFrame {
             radioPanel.add(radio);
             radioPanel.add(Box.createVerticalStrut(8));
 
-            // Keep reference to Pig so we can select it by default
+            // Keep reference to Pig
             if (pet.equals("Pig")) {
                 pigButton = radio;
             }
@@ -70,7 +63,7 @@ public class RadioButtonDemo extends JFrame {
         add(radioPanel, BorderLayout.WEST);
         add(imagePanel, BorderLayout.CENTER);
 
-        // Select Pig by default (as shown in the assignment screenshot)
+        // Select Pig by default
         if (pigButton != null) {
             pigButton.setSelected(true);
             updateImage("Pig");
@@ -78,8 +71,7 @@ public class RadioButtonDemo extends JFrame {
     }
 
     /**
-     * Loads and scales the image for the given pet.
-     * Tries common extensions: .jpg, .jpeg, .png, .gif
+     Loads and scales the image for the given pet and tries common extensions: .jpg, .jpeg, .png, .gif
      */
     private void updateImage(String petName) {
         String[] extensions = {".jpg", ".jpeg", ".png", ".gif"};
@@ -97,7 +89,7 @@ public class RadioButtonDemo extends JFrame {
         }
 
         if (icon != null) {
-            // Scale image to fit the label while keeping aspect ratio
+            // Scale image to fit
             Image img = icon.getImage();
             Image scaled = img.getScaledInstance(250, 250, Image.SCALE_SMOOTH);
             imageLabel.setIcon(new ImageIcon(scaled));
@@ -112,11 +104,10 @@ public class RadioButtonDemo extends JFrame {
     }
 
     public static void main(String[] args) {
-        // Use native Windows look and feel for the closest match to the screenshot
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         } catch (Exception e) {
-            // Fallback to default look and feel
+
         }
 
         SwingUtilities.invokeLater(() -> {
